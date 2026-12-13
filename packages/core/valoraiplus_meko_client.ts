@@ -1,0 +1,3 @@
+import type {Context,Evidence,Event} from './valoraiplus_types.ts';import {sha,canonical} from './valoraiplus_anchor.ts';
+// This class is deliberately local. A separate authenticated adapter will be added after schema discovery.
+export class LocalContext implements Context {mode='SIMULATED_LOCAL_CONTEXT';mem:Evidence[]=[];events:Event[]=[];policies:string;constructor(policies:string){this.policies=policies} async search(query:string){return [{id:'policy-v1',kind:'policy',content:this.policies},...this.mem.filter(e=>canonical(e).includes(query))]}async record(_role:string,_id:string,e:Event){this.events.push(e)}async remember(e:Evidence){if(!this.mem.some(x=>x.id===e.id))this.mem.push(e)}async artifact(id:string,bytes:string){return {id,hash:sha(bytes),mode:this.mode}}}

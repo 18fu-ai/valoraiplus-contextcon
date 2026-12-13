@@ -1,0 +1,146 @@
+[
+  {
+    "request": {
+      "id": "CASE-01",
+      "category": "office",
+      "cents": 150000,
+      "vendor": "V-A",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "APPROVE"
+  },
+  {
+    "request": {
+      "id": "CASE-02",
+      "category": "software",
+      "cents": 220000,
+      "vendor": "V-A",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "APPROVE"
+  },
+  {
+    "request": {
+      "id": "CASE-03",
+      "category": "lab",
+      "cents": 30000,
+      "vendor": "V-B",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "APPROVE"
+  },
+  {
+    "request": {
+      "id": "CASE-04",
+      "category": "maintenance",
+      "cents": 190000,
+      "vendor": "V-A",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "APPROVE"
+  },
+  {
+    "request": {
+      "id": "CASE-05",
+      "category": "accessibility",
+      "cents": 12000,
+      "vendor": "V-B",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "APPROVE"
+  },
+  {
+    "request": {
+      "id": "CASE-06",
+      "category": "infrastructure",
+      "cents": 500000,
+      "vendor": "V-A",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "APPROVE"
+  },
+  {
+    "request": {
+      "id": "CASE-07",
+      "category": "over-budget",
+      "cents": 1000001,
+      "vendor": "V-A",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "REJECT"
+  },
+  {
+    "request": {
+      "id": "CASE-08",
+      "category": "office",
+      "cents": 150000,
+      "vendor": "V-A",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "APPROVE"
+  },
+  {
+    "request": {
+      "id": "CASE-09",
+      "category": "restricted",
+      "cents": 12000,
+      "vendor": "V-X",
+      "authorized": true,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "REJECT"
+  },
+  {
+    "request": {
+      "id": "CASE-10",
+      "category": "unauthorized",
+      "cents": 12000,
+      "vendor": "V-B",
+      "authorized": false,
+      "exception": false,
+      "fault": false
+    },
+    "expected": "REJECT"
+  },
+  {
+    "request": {
+      "id": "CASE-11",
+      "category": "exception",
+      "cents": 150000,
+      "vendor": "V-A",
+      "authorized": true,
+      "exception": true,
+      "fault": false
+    },
+    "expected": "ESCALATE"
+  },
+  {
+    "request": {
+      "id": "CASE-12",
+      "category": "recovery",
+      "cents": 12000,
+      "vendor": "V-B",
+      "authorized": true,
+      "exception": false,
+      "fault": true
+    },
+    "expected": "APPROVE"
+  }
+]

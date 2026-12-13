@@ -1,0 +1,2 @@
+# Security
+Synthetic local prototype only. Never import legal, medical, financial or personal case records. Never commit .env, private keys or runtime state. Keep Meko credentials server-side. Use a dedicated synthetic datapack and a dedicated synthetic database; no production credentials. A digest or signature is not evidence of the factual truth of its payload. Report suspected vulnerabilities privately to the owner.

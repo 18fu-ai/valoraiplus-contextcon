@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS vendors (id TEXT PRIMARY KEY,payload JSONB NOT NULL);
+CREATE TABLE IF NOT EXISTS decision_records (id TEXT PRIMARY KEY,payload JSONB NOT NULL,merkle_root TEXT NOT NULL CHECK(length(merkle_root)=64),created_at TIMESTAMPTZ DEFAULT now());
+CREATE TABLE IF NOT EXISTS workflow_checkpoints (id TEXT PRIMARY KEY,payload JSONB NOT NULL);

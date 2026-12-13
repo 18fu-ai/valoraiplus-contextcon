@@ -1,0 +1,21 @@
+name: ContextCon local verification
+on:
+  push:
+    branches: [main, contextcon-v3.1]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - run: npm test
+      - run: npm run scenarios
+      - name: Verify scenario report
+        run: node -e "const r=require('./.runtime/scenario-results.json'); if(r.length!==12 || r.some(x=>x.actual!==x.expected || !x.verified)) process.exit(1)"

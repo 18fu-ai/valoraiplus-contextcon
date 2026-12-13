@@ -1,0 +1,32 @@
+[
+  {
+    "id": "V-A",
+    "restricted": false,
+    "historicalCents": [
+      120000,
+      130000,
+      150000,
+      190000,
+      220000
+    ]
+  },
+  {
+    "id": "V-B",
+    "restricted": false,
+    "historicalCents": [
+      9000,
+      12000,
+      20000,
+      30000
+    ]
+  },
+  {
+    "id": "V-X",
+    "restricted": true,
+    "historicalCents": [
+      10000,
+      12000,
+      14000
+    ]
+  }
+]

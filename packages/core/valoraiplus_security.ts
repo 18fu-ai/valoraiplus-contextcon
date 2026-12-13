@@ -1,0 +1,2 @@
+import type {Request} from './valoraiplus_types.ts';
+export function validateRequest(r:Request){if(!r||!/^CASE-\d{2}$/.test(r.id)||!/^V-[A-Z]$/.test(r.vendor)||typeof r.category!=='string'||!/^[a-z-]{1,40}$/.test(r.category)||!Number.isSafeInteger(r.cents)||r.cents<0||typeof r.authorized!=='boolean'||typeof r.exception!=='boolean'||(r.fault!==undefined&&typeof r.fault!=='boolean'))throw Error('Invalid synthetic request');return r}

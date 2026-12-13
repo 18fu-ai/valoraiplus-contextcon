@@ -1,0 +1,4 @@
+import {canonical,sha} from './valoraiplus_anchor.ts';
+import type {Evidence} from './valoraiplus_types.ts';
+export function pruneContext(evidence:Evidence[],budget=16000){const seen=new Set<string>();let used=0;const retained:Evidence[]=[];for(const e of evidence){const h=sha(canonical(e.content));if(seen.has(h)&&e.kind!=='policy')continue;const size=Buffer.byteLength(canonical(e));if(e.kind!=='policy'&&used+size>budget)continue;seen.add(h);used+=size;retained.push(e)}return retained}
+export function telemetry(full:Evidence[],retained:Evidence[],elapsedMs:number,budget=16000){const bytes=(e:Evidence[])=>Buffer.byteLength(canonical(e));const input=bytes(full),output=bytes(retained);return {inputBytes:input,retainedBytes:output,byteVelocity:output/Math.max(.001,elapsedMs/1000),pressure:output/budget,reuseFraction:full.length?1-retained.length/full.length:0,latencyMs:elapsedMs,tokenUsage:null,units:'UTF-8 bytes; no model tokens measured'}}
